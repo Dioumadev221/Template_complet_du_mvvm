@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_complet/core/app_state/app_state.dart';
 import 'package:mvvm_complet/core/constant/app_constants.dart';
+import 'package:mvvm_complet/repository/api_user_repository.dart';
 import 'package:mvvm_complet/repository/user_reposiroty.dart';
 import 'package:mvvm_complet/view_models/user_view_model.dart';
 import 'package:mvvm_complet/views/page_route_inconnue.dart';
@@ -12,12 +13,14 @@ void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   AppState appState = AppState();
   await appState.initialiser();
-  UserRepository repository= UserRepository();
+
+  ApiUserRepository apiUserRepository = ApiUserRepository();
+
   runApp(
     MultiProvider(providers: [
       ChangeNotifierProvider <AppState>.value(value: appState,),
       ChangeNotifierProvider <UserViewModel>(
-        create: (context) => UserViewModel(repository),
+        create: (context) => UserViewModel(apiUserRepository),
       ),
     ],
       builder: (context,child) {

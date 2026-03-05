@@ -1,6 +1,7 @@
 class AppConstants {
-  static final String titreApplication='MVVM_BOMBO';
-  static final String themeSombre = "sombre";
-  static final String themeClaire = "clair";
-  static final String cleTheme = "cleTheme";
+  static const String titreApplication='MVVM_BOMBO';
+  static const String themeSombre = "sombre";
+  static const String themeClaire = "clair";
+  static const String cleTheme = "cleTheme";
+  static const String baseUrl = "https://retoolapi.dev/yPojTw/data";
 }
